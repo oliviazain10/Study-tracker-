@@ -6,7 +6,30 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Exam Tracker">
-<meta name="theme-color" content="#5A9EC4">
+<meta name="theme-color" content="#1A1A2E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%231A1A2E'/%3E%3Cstop offset='50%25' stop-color='%2316213E'/%3E%3Cstop offset='100%25' stop-color='%230F3460'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FFD700'/%3E%3Cstop offset='50%25' stop-color='%23FFA500'/%3E%3Cstop offset='100%25' stop-color='%23FF8C00'/%3E%3C/linearGradient%3E%3ClinearGradient id='shine' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FFF8DC'/%3E%3Cstop offset='100%25' stop-color='%23FFD700'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='110' fill='url(%23bg)'/%3E%3Ccircle cx='256' cy='256' r='185' fill='none' stroke='%23FFD700' stroke-width='2' opacity='0.15'/%3E%3Ccircle cx='256' cy='256' r='155' fill='none' stroke='%23FFD700' stroke-width='1' opacity='0.1'/%3E%3Cpath d='M180 150 h152 v90 q0 70-76 95 q-76-25-76-95 Z' fill='url(%23gold)'/%3E%3Cpath d='M180 175 q-55 0-55 55 q0 40 55 50' fill='none' stroke='url(%23gold)' stroke-width='22' stroke-linecap='round'/%3E%3Cpath d='M332 175 q55 0 55 55 q0 40-55 50' fill='none' stroke='url(%23gold)' stroke-width='22' stroke-linecap='round'/%3E%3Crect x='238' y='335' width='36' height='60' fill='url(%23gold)'/%3E%3Crect x='188' y='390' width='136' height='28' rx='14' fill='url(%23gold)'/%3E%3Cpolygon points='256,182 263,203 286,203 268,216 275,237 256,224 237,237 244,216 226,203 249,203' fill='url(%23shine)'/%3E%3C/svg%3E">
+<link rel="manifest" id="pwaManifest">
+<script>
+const _iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1A1A2E"/><stop offset="50%" stop-color="#16213E"/><stop offset="100%" stop-color="#0F3460"/></linearGradient><linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFD700"/><stop offset="50%" stop-color="#FFA500"/><stop offset="100%" stop-color="#FF8C00"/></linearGradient><linearGradient id="shine" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFF8DC"/><stop offset="100%" stop-color="#FFD700"/></linearGradient></defs><rect width="512" height="512" rx="110" fill="url(#bg)"/><circle cx="256" cy="256" r="185" fill="none" stroke="#FFD700" stroke-width="2" opacity="0.15"/><path d="M180 150 h152 v90 q0 70-76 95 q-76-25-76-95 Z" fill="url(#gold)"/><path d="M180 175 q-55 0-55 55 q0 40 55 50" fill="none" stroke="url(#gold)" stroke-width="22" stroke-linecap="round"/><path d="M332 175 q55 0 55 55 q0 40-55 50" fill="none" stroke="url(#gold)" stroke-width="22" stroke-linecap="round"/><rect x="238" y="335" width="36" height="60" fill="url(#gold)"/><rect x="188" y="390" width="136" height="28" rx="14" fill="url(#gold)"/><polygon points="256,182 263,203 286,203 268,216 275,237 256,224 237,237 244,216 226,203 249,203" fill="url(#shine)"/></svg>`;
+const _iconBlob = new Blob([_iconSvg], {type:'image/svg+xml'});
+const _iconUrl = URL.createObjectURL(_iconBlob);
+const _manifest = {
+  name: "Exam Tracker",
+  short_name: "Exam Tracker",
+  description: "Student Exam & Habit Tracker",
+  start_url: "./",
+  display: "standalone",
+  background_color: "#1A1A2E",
+  theme_color: "#1A1A2E",
+  orientation: "portrait",
+  icons: [
+    {src: _iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable"},
+    {src: _iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable"}
+  ]
+};
+const _mBlob = new Blob([JSON.stringify(_manifest)], {type:'application/json'});
+document.getElementById('pwaManifest').href = URL.createObjectURL(_mBlob);
+</script>
 <style>
 /* ── SYSTEM FONT STACK — no Google Fonts, works offline ── */
 :root {
@@ -217,16 +240,26 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:20px; h
   <header class="app-header">
     <div class="hdr-top">
       <div class="hdr-logo">
-        <div class="logo-mark">
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="2" y="1" width="13" height="17" rx="2" fill="#5A9EC4" opacity="0.18"/>
-            <rect x="4" y="3" width="13" height="17" rx="2" fill="#7A70C0" opacity="0.22"/>
-            <rect x="3" y="2" width="13" height="17" rx="2" fill="white" stroke="#C8DFF0" stroke-width="1.2"/>
-            <line x1="6" y1="7" x2="13" y2="7" stroke="#5A9EC4" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="6" y1="10" x2="13" y2="10" stroke="#5A9EC4" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="6" y1="13" x2="10" y2="13" stroke="#7A70C0" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="16.5" cy="16.5" r="4.5" fill="#5A9E6A"/>
-            <polyline points="14.5,16.5 16,18 18.5,15" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <div class="logo-mark" style="background:linear-gradient(135deg,#1A1A2E,#0F3460);box-shadow:0 2px 12px rgba(255,215,0,.25);">
+          <svg width="22" height="22" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFD700"/>
+                <stop offset="100%" stop-color="#FF8C00"/>
+              </linearGradient>
+            </defs>
+            <!-- Cup body -->
+            <path d="M28 18 h44 v26 q0 22-22 30 q-22-8-22-30 Z" fill="url(#lg)"/>
+            <!-- Handles -->
+            <path d="M28 26 q-16 0-16 16 q0 12 16 15" fill="none" stroke="url(#lg)" stroke-width="7" stroke-linecap="round"/>
+            <path d="M72 26 q16 0 16 16 q0 12-16 15" fill="none" stroke="url(#lg)" stroke-width="7" stroke-linecap="round"/>
+            <!-- Stem -->
+            <rect x="45" y="74" width="10" height="14" fill="url(#lg)"/>
+            <!-- Base -->
+            <rect x="32" y="86" width="36" height="8" rx="4" fill="url(#lg)"/>
+            <!-- Star -->
+            <polygon points="50,26 53,35 62,35 55,41 58,50 50,44 42,50 45,41 38,35 47,35" fill="#1A1A2E" opacity="0.4"/>
+            <polygon points="50,27 53,35 61,35 55,40 57,49 50,44 43,49 45,40 39,35 47,35" fill="#FFF8DC"/>
           </svg>
         </div>
         <div><div class="hdr-title">Exam Tracker</div><div class="hdr-sub">Stay focused. Stay ready.</div></div>
